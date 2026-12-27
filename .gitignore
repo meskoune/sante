@@ -1,0 +1,12 @@
+*.keystore
+*.jks
+*.p12
+.env
+.env.*
+local.properties
+build/
+app/build/
+.gradle/
+*.log
+*.apk
+!apk/Sante-v3.0.0.apk
