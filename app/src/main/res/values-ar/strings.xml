@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">صحة</string>
+    <string name="widget_description">خطوات اليوم والماء وهدف صحة</string>
+    <string name="shortcut_water_short">شربت</string>
+    <string name="shortcut_water_long">شربت كأس ماء</string>
+    <string name="shortcut_weight_short">وزني</string>
+    <string name="shortcut_weight_long">تسجيل وزني</string>
+    <string name="shortcut_meal_short">أكلت</string>
+    <string name="shortcut_meal_long">تسجيل وجبتي</string>
+</resources>
