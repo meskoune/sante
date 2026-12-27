@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Santé</string>
+    <string name="widget_description">Pas du jour, eau et objectif Santé</string>
+    <string name="shortcut_water_short">J\'ai bu</string>
+    <string name="shortcut_water_long">J\'ai bu un verre d\'eau</string>
+    <string name="shortcut_weight_short">Mon poids</string>
+    <string name="shortcut_weight_long">Noter mon poids</string>
+    <string name="shortcut_meal_short">Je mange</string>
+    <string name="shortcut_meal_long">Noter mon repas</string>
+</resources>

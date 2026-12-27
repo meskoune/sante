@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Sante" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/fond</item>
+        <item name="android:colorAccent">@color/vert</item>
+        <item name="android:statusBarColor">@color/vert</item>
+        <item name="android:navigationBarColor">@color/fond</item>
+    </style>
+    <style name="TitreCarte">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/texte</item>
+    </style>
+    <style name="TexteDoux">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/texte_doux</item>
+    </style>
+</resources>

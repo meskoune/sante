@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fond">#F4F8F7</color>
+    <color name="carte">#FFFFFF</color>
+    <color name="texte">#17352F</color>
+    <color name="texte_doux">#5A716B</color>
+    <color name="vert">#147D64</color>
+    <color name="bleu">#1976D2</color>
+    <color name="orange">#D97706</color>
+    <color name="icone_fond">#147D64</color>
+</resources>
