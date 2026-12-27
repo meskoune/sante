@@ -1,0 +1,2612 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+<ScrollView
+    android:id="@+id/rootScroll"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <LinearLayout
+            android:id="@+id/headerBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.amine.sante.IconBadgeView
+                    android:id="@+id/iconLogo"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:tag="icon:logo" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:id="@+id/txtAppTitle"
+                    android:text="Santé"
+                    android:textColor="#FFFFFF"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <com.amine.sante.ProfilePhotoView
+                    android:id="@+id/profilePhoto"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <com.amine.sante.IconBadgeView
+                    android:id="@+id/iconBell"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:layout_marginStart="10dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:tag="icon:bell" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtGreeting"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Bonjour 👋"
+                android:textColor="#FFFFFF"
+                android:textSize="17sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/txtReady"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Prêt pour aujourd'hui ?"
+                    android:textColor="#FFFFFF"
+                    android:textSize="26sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtDate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=""
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:id="@+id/txtSubtitle"
+                android:text="Configure ton objectif, un jour à la fois."
+                android:textColor="#FFFFFF"
+                android:textSize="15sp" />
+            <TextView
+                android:id="@+id/txtMorningMessage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text=""
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="italic" />
+        </LinearLayout>
+
+
+        <!-- v3.0.0 : profil générique départ / objectif / taille -->
+        <LinearLayout
+            android:id="@+id/cardProfileSetup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:tag="card:home"
+            android:background="@color/carte"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/txtProfileSetupTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="👋 Bienvenue dans Santé"
+                style="@style/TitreCarte" />
+
+            <TextView
+                android:id="@+id/txtProfileSetupNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Indique ton poids de départ, ton poids objectif et ta taille. Tout reste sur ton téléphone."
+                style="@style/TexteDoux" />
+
+            <EditText
+                android:id="@+id/editProfileSetupStart"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:hint="Ton poids de départ en kg"
+                android:inputType="numberDecimal" />
+
+            <EditText
+                android:id="@+id/editProfileSetupTarget"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:hint="Ton poids objectif en kg"
+                android:inputType="numberDecimal" />
+
+            <EditText
+                android:id="@+id/editProfileSetupHeight"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:hint="Ta taille en cm"
+                android:inputType="number" />
+
+            <Button
+                android:id="@+id/btnSaveProfileSetup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Enregistrer mon profil" />
+
+            <TextView
+                android:id="@+id/txtProfileSetupStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text=""
+                style="@style/TexteDoux" />
+        </LinearLayout>
+
+        <!-- v2.9.5 : comment je me sens, conseil du moment, journal -->
+        <LinearLayout
+            android:id="@+id/extras295Home"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:tag="tab:home"
+            android:orientation="vertical" />
+
+        <!-- Interface d'accueil choisie (v2.1) : remplie en code -->
+        <LinearLayout
+            android:id="@+id/interfaceHome"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:tag="card:home"
+            android:orientation="vertical" />
+
+        <!-- PAS -->
+        <LinearLayout
+            android:id="@+id/cardSteps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:tag="card:home"
+            android:background="@color/carte"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.amine.sante.IconBadgeView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="10dp"
+                    android:tag="icon:shoe" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/txtStepsTitle"
+                    android:text="👣 Pas d'aujourd'hui"
+                    style="@style/TitreCarte" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/stepsToday"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="— pas"
+                        android:textColor="@color/vert"
+                        android:textSize="34sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/stepsGoalText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Objectif : 6 000 pas"
+                        style="@style/TexteDoux" />
+                </LinearLayout>
+
+                <com.amine.sante.StepsRingView
+                    android:id="@+id/stepsRing"
+                    android:layout_width="112dp"
+                    android:layout_height="112dp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/stepsStreak"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text=""
+                android:textColor="@color/orange"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/stepsCalories"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text=""
+                style="@style/TexteDoux" />
+
+            <ProgressBar
+                android:id="@+id/stepsProgress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="14dp"
+                android:layout_marginTop="8dp"
+                android:max="6000"
+                android:progress="0" />
+
+            <TextView
+                android:id="@+id/stepsStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Le compteur compte seulement quand tu portes ton téléphone."
+                style="@style/TexteDoux" />
+
+            <Button
+                android:id="@+id/btnActivityPermission"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Autoriser le compteur de pas" />
+
+            <TextView
+                android:id="@+id/stepsSource"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Source : compteur du téléphone depuis l'installation"
+                style="@style/TexteDoux" />
+
+            <Button
+                android:id="@+id/btnHealthConnect"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Synchroniser avec Google Fit" />
+
+            <TextView
+                android:id="@+id/stepsHistory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text=""
+                style="@style/TexteDoux" />
+        </LinearLayout>
+
+        <!-- EAU -->
+        <LinearLayout
+            android:id="@+id/cardWater"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:tag="card:home"
+            android:background="@color/carte"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.amine.sante.IconBadgeView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="10dp"
+                    android:tag="icon:drop" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/txtWaterTitle"
+                    android:text="💧 Eau aujourd'hui"
+                    style="@style/TitreCarte" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/waterToday"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0 verre"
+                android:textColor="@color/bleu"
+                android:textSize="34sp"
+                android:textStyle="bold" />
+
+            <com.amine.sante.WaterDropsView
+                android:id="@+id/waterDrops"
+                android:layout_width="match_parent"
+                android:layout_height="34dp"
+                android:layout_marginTop="6dp" />
+
+            <TextView
+                android:id="@+id/waterNext"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                style="@style/TexteDoux" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnWaterPlus"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="2"
+                    android:text="J'ai bu un verre" />
+
+                <Button
+                    android:id="@+id/btnWaterMinus"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Annuler" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ARRET MANGER -->
+        <LinearLayout
+            android:id="@+id/cardStop"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:tag="card:home"
+            android:background="@color/carte"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.amine.sante.IconBadgeView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="10dp"
+                    android:tag="icon:plate" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/txtStopTitle"
+                    android:text="🍽️ Arrêter de manger"
+                    style="@style/TitreCarte" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/stopTimeText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="20:00"
+                android:textColor="@color/orange"
+                android:textSize="34sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/stopStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                style="@style/TexteDoux" />
+        </LinearLayout>
+
+
+        <!-- POIDS -->
+        <LinearLayout
+            android:id="@+id/cardWeight"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:tag="card:home"
+            android:background="@color/carte"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.amine.sante.IconBadgeView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="10dp"
+                    android:tag="icon:scale" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/txtWeightTitle"
+                    android:text="⚖️ Mon poids"
+                    style="@style/TitreCarte" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/weightLast"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Pas encore de pesée"
+                android:textColor="@color/vert"
+                android:textSize="34sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/weightProgressText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Départ et objectif à configurer"
+                style="@style/TexteDoux" />
+
+            <ProgressBar
+                android:id="@+id/weightProgress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="14dp"
+                android:layout_marginTop="8dp"
+                android:max="250"
+                android:progress="0" />
+
+            <com.amine.sante.WeightChartView
+                android:id="@+id/weightChart"
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:layout_marginTop="10dp" />
+
+            <TextView
+                android:id="@+id/weightSource"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text=""
+                style="@style/TexteDoux" />
+
+            <Button
+                android:id="@+id/btnSyncScale"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Synchroniser ma balance Xiaomi" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/editWeight"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:hint="Poids du jour en kg"
+                    android:inputType="numberDecimal" />
+
+                <Button
+                    android:id="@+id/btnAddWeight"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Enregistrer ma pesée" />
+            </LinearLayout>
+
+
+            <TextView
+                android:id="@+id/txtBmi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text=""
+                style="@style/TexteDoux" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/editHeight"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:hint="Ta taille en cm"
+                    android:inputType="number" />
+
+                <Button
+                    android:id="@+id/btnSaveHeight"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Enregistrer ma taille" />
+            </LinearLayout>            <TextView
+                android:id="@+id/weightHistory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text=""
+                style="@style/TexteDoux" />
+        </LinearLayout>
+
+
+        <!-- TOUR DE TAILLE -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:tag="card:activity"
+            android:background="@color/carte"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.amine.sante.IconBadgeView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="10dp"
+                    android:tag="icon:ruler" />
+
+                <TextView
+                    android:id="@+id/txtWaistTitle"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="📏 Mon tour de taille"
+                    style="@style/TitreCarte" />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/waistLast"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text=""
+                android:textSize="24sp" />
+            <TextView
+                android:id="@+id/waistVariation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text=""
+                style="@style/TexteDoux" />
+            <com.amine.sante.WeightChartView
+                android:id="@+id/waistChart"
+                android:layout_width="match_parent"
+                android:layout_height="160dp"
+                android:layout_marginTop="10dp" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/editWaist"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:hint="Tour de taille en cm"
+                    android:inputType="numberDecimal" />
+
+                <Button
+                    android:id="@+id/btnAddWaist"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Enregistrer" />
+            </LinearLayout>
+            <Switch
+                android:id="@+id/switchWaistReminder"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Me le rappeler le jour de la pesée"
+                android:textSize="16sp" />
+            <TextView
+                android:id="@+id/waistHistory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text=""
+                style="@style/TexteDoux" />
+        </LinearLayout>
+
+        <!-- SOMMEIL -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:tag="card:activity"
+            android:background="@color/carte"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.amine.sante.IconBadgeView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="10dp"
+                    android:tag="icon:moon" />
+
+                <TextView
+                    android:id="@+id/txtSleepTitle"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="😴 Mon sommeil"
+                    style="@style/TitreCarte" />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/sleepLast"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text=""
+                style="@style/TexteDoux" />
+            <TextView
+                android:id="@+id/sleepAverage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text=""
+                style="@style/TexteDoux" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnSleepBed"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:text="Coucher" />
+
+                <Button
+                    android:id="@+id/btnSleepWake"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Réveil" />
+            </LinearLayout>
+            <Button
+                android:id="@+id/btnSaveSleep"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Enregistrer mon sommeil (manuel)" />
+            <TextView
+                android:id="@+id/sleepHistory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text=""
+                style="@style/TexteDoux" />
+        </LinearLayout>
+        <!-- MA MONTRE KIESLECT -->
+        <LinearLayout
+            android:id="@+id/cardWatch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:tag="card:home"
+            android:background="@color/carte"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.amine.sante.IconBadgeView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="10dp"
+                    android:tag="icon:watch" />
+
+                <TextView
+                    android:id="@+id/txtWatchTitle"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="⌚ Ma montre Kieslect"
+                    style="@style/TitreCarte" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/watchHeart"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text=""
+                style="@style/TexteDoux" />
+
+            <TextView
+                android:id="@+id/watchSleep"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text=""
+                style="@style/TexteDoux" />
+
+            <TextView
+                android:id="@+id/watchSpo2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text=""
+                style="@style/TexteDoux" />
+
+            <Button
+                android:id="@+id/btnSyncWatch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Synchroniser ma montre Kieslect" />
+
+            <TextView
+                android:id="@+id/watchHistory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text=""
+                style="@style/TexteDoux" />
+        </LinearLayout>
+
+        <!-- MA SEMAINE -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:tag="card:activity"
+            android:background="@color/carte"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.amine.sante.IconBadgeView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="10dp"
+                    android:tag="icon:calendar" />
+
+                <TextView
+                    android:id="@+id/txtWeekTitle"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="📅 Ma semaine"
+                    style="@style/TitreCarte" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/weekSummary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text=""
+                style="@style/TexteDoux" />
+
+
+            <TextView
+                android:id="@+id/txtWeeklyGoal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text=""
+                style="@style/TexteDoux" />
+            <ProgressBar
+                android:id="@+id/weeklyGoalProgress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="14dp"
+                android:layout_marginTop="8dp"
+                android:max="70000"
+                android:progress="0" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/editWeeklyGoal"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:hint="Objectif pas / semaine"
+                    android:inputType="number" />
+
+                <Button
+                    android:id="@+id/btnSaveWeeklyGoal"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Enregistrer" />
+            </LinearLayout>            <Button
+                android:id="@+id/btnShareWeek"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Partager mon résumé" />
+        </LinearLayout>
+
+
+        <!-- BADGES -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:tag="card:activity"
+            android:background="@color/carte"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.amine.sante.IconBadgeView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="10dp"
+                    android:tag="icon:medal" />
+
+                <TextView
+                    android:id="@+id/txtBadgesTitle"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="🏅 Mes badges"
+                    style="@style/TitreCarte" />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/txtBadges"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text=""
+                style="@style/TexteDoux" />
+        </LinearLayout>
+
+        <!-- COACH IA (v2.2) : clé API personnelle de l'utilisateur -->
+        <LinearLayout
+            android:id="@+id/cardCoach"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:tag="card:activity"
+            android:background="@color/carte"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.amine.sante.IconBadgeView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="10dp"
+                    android:tag="icon:chat" />
+
+                <TextView
+                    android:id="@+id/txtCoachTitle"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="Coach IA"
+                    style="@style/TitreCarte" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtCoachNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text=""
+                style="@style/TexteDoux" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnProviderGemini"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:text="Gemini" />
+
+                <Button
+                    android:id="@+id/btnProviderOpenAi"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="OpenAI" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnProviderClaude"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:text="Claude" />
+
+                <Button
+                    android:id="@+id/btnProviderNvidia"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="NVIDIA" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnProviderMeta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Meta" />
+
+            <TextView
+                android:id="@+id/txtCoachModelLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Modèle"
+                style="@style/TexteDoux" />
+
+            <EditText
+                android:id="@+id/editCoachModel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:hint="Modèle"
+                android:inputType="text"
+                android:singleLine="true" />
+
+            <TextView
+                android:id="@+id/txtCoachKeyLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Ma clé API"
+                style="@style/TexteDoux" />
+
+            <EditText
+                android:id="@+id/editCoachKey"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:hint="Colle ta clé API ici"
+                android:inputType="textPassword"
+                android:singleLine="true" />
+
+            <TextView
+                android:id="@+id/txtCoachKeyStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text=""
+                style="@style/TexteDoux" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnSaveCoachKey"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="4dp"
+                    android:text="Enregistrer la clé" />
+
+                <Button
+                    android:id="@+id/btnTestCoachKey"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp"
+                    android:text="Tester la clé" />
+
+                <Button
+                    android:id="@+id/btnRemoveCoachKey"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:text="Retirer la clé" />
+            </LinearLayout>
+
+
+            <Switch
+                android:id="@+id/switchCoachData"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Envoyer mes données santé au coach" />
+
+            <TextView
+                android:id="@+id/txtCoachDataNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text=""
+                style="@style/TexteDoux" />
+
+            <Switch
+                android:id="@+id/switchMorningAdvice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Conseil du Coach IA chaque matin" />
+
+            <TextView
+                android:id="@+id/txtMorningAdviceNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text=""
+                style="@style/TexteDoux" />
+
+            <Button
+                android:id="@+id/btnMorningAdviceTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Heure du conseil : 07:30" />
+
+            <TextView
+                android:id="@+id/txtMorningAdviceStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text=""
+                android:textIsSelectable="true"
+                style="@style/TexteDoux" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnQuick1"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:text="Analyse ma journée" />
+
+                <Button
+                    android:id="@+id/btnQuick2"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="Que manger ce soir ?" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnQuick3"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:text="Motive-moi" />
+
+                <Button
+                    android:id="@+id/btnQuick4"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="Plan de demain" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtCoachChat"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text=""
+                android:textIsSelectable="true"
+                style="@style/TexteDoux" />
+
+            <EditText
+                android:id="@+id/editCoachQuestion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:hint="Pose ta question au coach…"
+                android:inputType="textMultiLine"
+                android:maxLines="4" />
+
+            <Button
+                android:id="@+id/btnCoachSend"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Envoyer" />
+
+            <Button
+                android:id="@+id/btnCoachClear"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Effacer la conversation" />
+        </LinearLayout>
+
+        <!-- v2.3 : repas, sport, GPS, tension, médicaments, rapport, voix -->
+        <LinearLayout
+            android:id="@+id/extras23"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:tag="tab:activity"
+            android:orientation="vertical" />
+
+        <!-- v2.3 : mode Ramadan -->
+        <LinearLayout
+            android:id="@+id/extras23Profile"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:tag="tab:profile"
+            android:orientation="vertical" />
+
+
+        <!-- v3.0.0 : profil générique départ / objectif / taille -->
+        <LinearLayout
+            android:id="@+id/cardProfileValues"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:tag="card:profile"
+            android:background="@color/carte"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/txtProfileValuesTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🎯 Mon profil et mon objectif"
+                style="@style/TitreCarte" />
+
+            <TextView
+                android:id="@+id/txtProfileValuesNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Poids de départ, poids objectif et taille : modifiables à tout moment."
+                style="@style/TexteDoux" />
+
+            <EditText
+                android:id="@+id/editProfileValuesStart"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:hint="Ton poids de départ en kg"
+                android:inputType="numberDecimal" />
+
+            <EditText
+                android:id="@+id/editProfileValuesTarget"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:hint="Ton poids objectif en kg"
+                android:inputType="numberDecimal" />
+
+            <EditText
+                android:id="@+id/editProfileValuesHeight"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:hint="Ta taille en cm"
+                android:inputType="number" />
+
+            <Button
+                android:id="@+id/btnSaveProfileValues"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Enregistrer" />
+
+            <TextView
+                android:id="@+id/txtProfileValuesStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text=""
+                style="@style/TexteDoux" />
+        </LinearLayout>
+
+        <!-- PHOTO DE PROFIL -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:tag="card:profile"
+            android:background="@color/carte"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.amine.sante.IconBadgeView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="10dp"
+                    android:tag="icon:person" />
+
+                <TextView
+                    android:id="@+id/txtPhotoTitle"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="Ma photo"
+                    style="@style/TitreCarte" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.amine.sante.ProfilePhotoView
+                    android:id="@+id/profilePhotoBig"
+                    android:layout_width="84dp"
+                    android:layout_height="84dp"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <Button
+                        android:id="@+id/btnChoosePhoto"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Choisir ma photo" />
+
+                    <Button
+                        android:id="@+id/btnRemovePhoto"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Retirer ma photo" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtPhotoNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Ta photo reste sur ton téléphone, dans l'application. Elle est incluse dans ta sauvegarde."
+                style="@style/TexteDoux" />
+        </LinearLayout>
+
+        <!-- SECURITE : verrouillage par empreinte (v2.5) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:tag="card:profile"
+            android:background="@color/carte"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.amine.sante.IconBadgeView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="10dp"
+                    android:tag="icon:shield" />
+
+                <TextView
+                    android:id="@+id/txtSecurityTitle"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="Sécurité"
+                    style="@style/TitreCarte" />
+            </LinearLayout>
+
+            <Switch
+                android:id="@+id/switchBiometricLock"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Verrouiller avec mon empreinte digitale" />
+
+            <TextView
+                android:id="@+id/txtSecurityNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="À chaque ouverture, l'application demandera ton empreinte (ou ton visage si ton téléphone le propose), avec le code de ton téléphone en secours. Ton empreinte doit d'abord être enregistrée dans les paramètres Android > Sécurité."
+                style="@style/TexteDoux" />
+
+            <TextView
+                android:id="@+id/txtSecurityStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text=""
+                style="@style/TexteDoux" />
+
+            <Switch
+                android:id="@+id/switchAutoFingerprint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Lancer l'empreinte automatiquement à l'ouverture" />
+
+            <TextView
+                android:id="@+id/txtAppCodeStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text=""
+                style="@style/TexteDoux" />
+
+            <Button
+                android:id="@+id/btnSetAppCode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Définir mon code de l'application" />
+
+            <Button
+                android:id="@+id/btnRemoveAppCode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Retirer mon code de l'application" />
+
+            <Button
+                android:id="@+id/btnAndroidSecurity"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Ouvrir les paramètres de sécurité Android" />
+        </LinearLayout>
+
+        <!-- REGLAGES -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:id="@+id/txtSettingsTitle"
+            android:tag="card:profile"
+                android:text="Réglages"
+            android:textColor="@color/texte"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:tag="card:profile"
+            android:background="@color/carte"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.amine.sante.IconBadgeView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="10dp"
+                    android:tag="icon:drop" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/txtWaterSettingsTitle"
+                    android:text="💧 Rappels pour boire"
+                    style="@style/TitreCarte" />
+            </LinearLayout>
+
+            <Switch
+                android:id="@+id/switchWater"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Activer les rappels d'eau"
+                android:textSize="16sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnWaterStart"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:text="Début : 08:00" />
+
+                <Button
+                    android:id="@+id/btnWaterEnd"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Fin : 22:00" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:id="@+id/txtIntervalLabel"
+                android:text="Rappel toutes les combien de minutes ? (15 à 240)"
+                style="@style/TexteDoux" />
+
+            <EditText
+                android:id="@+id/editWaterInterval"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number"
+                android:text="60" />
+
+            <Switch
+                android:id="@+id/switchNight"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="🌙 Mode nuit : aucun rappel pendant mon sommeil"
+                android:textSize="16sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnNightStart"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:text="Coucher : 23:00" />
+
+                <Button
+                    android:id="@+id/btnNightEnd"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Réveil : 07:00" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:tag="card:profile"
+            android:background="@color/carte"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.amine.sante.IconBadgeView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="10dp"
+                    android:tag="icon:plate" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/txtStopSettingsTitle"
+                    android:text="🍽️ Heure d'arrêter de manger"
+                    style="@style/TitreCarte" />
+            </LinearLayout>
+
+            <Switch
+                android:id="@+id/switchStop"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Activer ce rappel chaque jour"
+                android:textSize="16sp" />
+
+            <Button
+                android:id="@+id/btnStopTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Heure choisie : 20:00" />
+
+            <Switch
+                android:id="@+id/switchStopPre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Me prévenir aussi 15 minutes avant"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:tag="card:profile"
+            android:background="@color/carte"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.amine.sante.IconBadgeView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="10dp"
+                    android:tag="icon:shoe" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/txtGoalSettingsTitle"
+                    android:text="👣 Objectif de pas par jour"
+                    style="@style/TitreCarte" />
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/editStepGoal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:inputType="number"
+                android:text="6000" />
+
+            <Switch
+                android:id="@+id/switchProgressive"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Objectif progressif : +500 pas après 3 jours réussis"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/txtCapLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Plafond de l'objectif progressif (pas par jour)"
+                style="@style/TexteDoux" />
+
+            <EditText
+                android:id="@+id/editProgressiveCap"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number"
+                android:text="15000" />
+
+            <Button
+                android:id="@+id/btnUndoGoal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Revenir à l'ancien objectif"
+                android:visibility="gone" />
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:tag="card:profile"
+            android:background="@color/carte"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.amine.sante.IconBadgeView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="10dp"
+                    android:tag="icon:scale" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/txtWeighSettingsTitle"
+                    android:text="⚖️ Rappel de pesée hebdomadaire"
+                    style="@style/TitreCarte" />
+            </LinearLayout>
+
+            <Switch
+                android:id="@+id/switchWeigh"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Me rappeler de me peser chaque semaine"
+                android:textSize="16sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnWeighDay"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:text="Jour : lundi" />
+
+                <Button
+                    android:id="@+id/btnWeighTime"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Heure : 08:00" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:tag="card:profile"
+            android:background="@color/carte"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.amine.sante.IconBadgeView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="10dp"
+                    android:tag="icon:calendar" />
+
+                <TextView
+                    android:id="@+id/txtWeeklySettingsTitle"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="📅 Résumé de la semaine (dimanche)"
+                    style="@style/TitreCarte" />
+            </LinearLayout>
+
+            <Switch
+                android:id="@+id/switchWeekly"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Me rappeler mon résumé chaque dimanche"
+                android:textSize="16sp" />
+
+            <Button
+                android:id="@+id/btnWeeklyTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Heure : 19:00" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:tag="card:profile"
+            android:background="@color/carte"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.amine.sante.IconBadgeView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="10dp"
+                    android:tag="icon:palette" />
+
+                <TextView
+                    android:id="@+id/txtThemeTitle"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="🎨 Thème de l'application"
+                    style="@style/TitreCarte" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnThemeVert"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:text="● Vert Énergie" />
+
+                <Button
+                    android:id="@+id/btnThemeNuit"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="● Nuit Premium" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnThemeBleu"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:text="● Bleu Calme" />
+
+                <Button
+                    android:id="@+id/btnThemeOrange"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="● Orange Soleil" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:tag="card:profile"
+            android:background="@color/carte"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.amine.sante.IconBadgeView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="10dp"
+                    android:tag="icon:palette" />
+
+                <TextView
+                    android:id="@+id/txtInterfaceTitle"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="Interface"
+                    style="@style/TitreCarte" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtInterfaceNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text=""
+                style="@style/TexteDoux" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnInterfaceGrille"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:text="▦ Grille Moderne" />
+
+                <Button
+                    android:id="@+id/btnInterfaceAnneaux"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="◎ Anneaux" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnInterfaceJournal"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:text="☰ Journal du Jour" />
+
+                <Button
+                    android:id="@+id/btnInterfaceMinimal"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="— Minimaliste" />
+            </LinearLayout>
+
+            <!-- v2.9.9 : interface Essentiel + ses 4 thèmes -->
+            <Button
+                android:id="@+id/btnInterfaceEssentiel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:minHeight="52dp"
+                android:text="Essentiel — accueil simplifié" />
+
+            <TextView
+                android:id="@+id/txtEssentielNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text=""
+                style="@style/TexteDoux" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnEssNuit"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:minHeight="52dp"
+                    android:text="● Nuit Premium Or" />
+
+                <Button
+                    android:id="@+id/btnEssLime"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:minHeight="52dp"
+                    android:text="● Énergie Lime" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnEssBleu"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:minHeight="52dp"
+                    android:text="● Bleu Calme" />
+
+                <Button
+                    android:id="@+id/btnEssTerra"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:minHeight="52dp"
+                    android:text="● Terracotta Marrakech" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtDashboardNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text=""
+                style="@style/TexteDoux" />
+
+            <Button
+                android:id="@+id/btnDashPremium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="⭐ Dashboard Premium — recommandé" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnDashNeon"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:text="Néon Sport" />
+
+                <Button
+                    android:id="@+id/btnDashSpa"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Calme Spa" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnDashGlass"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:text="Verre Glass" />
+
+                <Button
+                    android:id="@+id/btnDashLime"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Énergie Lime" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnDashNuitPlus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Nuit Premium Plus" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:tag="card:profile"
+            android:background="@color/carte"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.amine.sante.IconBadgeView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="10dp"
+                    android:tag="icon:globe" />
+
+                <TextView
+                    android:id="@+id/txtLanguageTitle"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="🌐 Langue / اللغة"
+                    style="@style/TitreCarte" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnLangFr"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:text="Français" />
+
+                <Button
+                    android:id="@+id/btnLangAr"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="العربية" />
+            </LinearLayout>
+        </LinearLayout>
+
+
+        <!-- RAPPEL DE MARCHE -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:tag="card:profile"
+            android:background="@color/carte"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.amine.sante.IconBadgeView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="10dp"
+                    android:tag="icon:shoe" />
+
+                <TextView
+                    android:id="@+id/txtWalkTitle"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="🚶 Rappel de marche"
+                    style="@style/TitreCarte" />
+            </LinearLayout>
+            <Switch
+                android:id="@+id/switchWalk"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Me rappeler de marcher"
+                android:textSize="16sp" />
+            <TextView
+                android:id="@+id/txtWalkIntervalLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text=""
+                style="@style/TexteDoux" />
+            <EditText
+                android:id="@+id/editWalkInterval"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:hint="Toutes les combien de minutes ?"
+                android:inputType="number" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnWalkStart"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:text="Début" />
+
+                <Button
+                    android:id="@+id/btnWalkEnd"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Fin" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- SAUVEGARDE -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:tag="card:profile"
+            android:background="@color/carte"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.amine.sante.IconBadgeView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="10dp"
+                    android:tag="icon:cloud" />
+
+                <TextView
+                    android:id="@+id/txtBackupTitle"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="💾 Sauvegarde de mes données"
+                    style="@style/TitreCarte" />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/txtBackupNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text=""
+                style="@style/TexteDoux" />
+            <TextView
+                android:id="@+id/txtDriveBackupNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Google Drive : le fichier va dans ton Google Drive, avec ton compte Gmail. Aucun serveur tiers ; l'application ne voit ni ton mot de passe ni ton compte. Dans le sélecteur Android, choisis Google Drive et ton dossier."
+                style="@style/TexteDoux" />
+            <TextView
+                android:id="@+id/txtDriveBackupStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text=""
+                style="@style/TexteDoux" />
+            <TextView
+                android:id="@+id/txtDriveAutoStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text=""
+                style="@style/TexteDoux" />
+            <Button
+                android:id="@+id/btnChooseGmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Choisir mon compte Gmail" />
+            <Button
+                android:id="@+id/btnDriveSyncNow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Synchroniser maintenant" />
+            <Button
+                android:id="@+id/btnDriveRestoreAuto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Restaurer depuis la synchronisation" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+                <Button
+                    android:id="@+id/btnFreqDaily"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="Chaque jour" />
+                <Button
+                    android:id="@+id/btnFreqChange"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="À chaque changement" />
+                <Button
+                    android:id="@+id/btnFreqManual"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="Manuelle" />
+            </LinearLayout>
+            <Button
+                android:id="@+id/btnDriveDisconnect"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Déconnecter le compte" />
+            <Button
+                android:id="@+id/btnDriveExportBackup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="☁️ Sauvegarder sur Google Drive" />
+            <Button
+                android:id="@+id/btnDriveImportBackup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="☁️ Restaurer depuis Google Drive" />
+            <Switch
+                android:id="@+id/switchDriveReminder"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Me rappeler ici si aucune sauvegarde Drive depuis plus de 7 jours" />
+            <Button
+                android:id="@+id/btnExportBackup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Exporter ma sauvegarde" />
+            <Button
+                android:id="@+id/btnImportBackup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Restaurer une sauvegarde" />
+        </LinearLayout>
+        <Button
+            android:id="@+id/btnSave"
+            android:tag="card:profile"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:text="Enregistrer les réglages" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:tag="card:profile"
+            android:background="@color/carte"
+            android:elevation="2dp"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.amine.sante.IconBadgeView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="10dp"
+                    android:tag="icon:shield" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/txtPermissionsTitle"
+                    android:text="Autorisations"
+                    style="@style/TitreCarte" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/permissionStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text=""
+                style="@style/TexteDoux" />
+
+            <Button
+                android:id="@+id/btnNotifPermission"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Autoriser les notifications" />
+
+            <Button
+                android:id="@+id/btnExactAlarm"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Autoriser les rappels à l'heure exacte" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:id="@+id/txtExactNote"
+                android:text="Sans l'autorisation « heure exacte », Android peut retarder les rappels de quelques minutes. L'application continue de fonctionner."
+                style="@style/TexteDoux" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:gravity="center"
+            android:id="@+id/txtLocalNote"
+            android:tag="card:profile"
+                android:text="Données 100 % locales sur ton téléphone. Aucun compte, aucun serveur."
+            style="@style/TexteDoux" />
+    </LinearLayout>
+
+</ScrollView>
+
+    <!-- Barre de navigation du bas, comme la maquette : Accueil / Activité / Profil -->
+    <LinearLayout
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:elevation="8dp"
+        android:orientation="horizontal"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp">
+
+        <LinearLayout
+            android:id="@+id/tabHome"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <com.amine.sante.IconBadgeView
+                android:id="@+id/tabHomeIcon"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:tag="icon:home" />
+
+            <TextView
+                android:id="@+id/tabHomeLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Accueil"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/tabActivity"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <com.amine.sante.IconBadgeView
+                android:id="@+id/tabActivityIcon"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:tag="icon:heart" />
+
+            <TextView
+                android:id="@+id/tabActivityLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Activité"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/tabProfile"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <com.amine.sante.IconBadgeView
+                android:id="@+id/tabProfileIcon"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:tag="icon:person" />
+
+            <TextView
+                android:id="@+id/tabProfileLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Profil"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
