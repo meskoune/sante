@@ -16,6 +16,28 @@ tout moment dans Profil.
 |---|---|---|
 | ![Accueil Essentiel thème Nuit, données fictives](screenshots/accueil-essentiel-nuit-390dp.png) | ![Accueil Essentiel thème clair, données fictives](screenshots/accueil-essentiel-bleu-390dp.png) | ![État vide et configuration du profil](screenshots/configuration-profil-nuit-390dp.png) |
 
+## Nouveautés v3.2.0 (depuis la v3.0.0)
+
+- **Défi doux 14 jours** (v3.1.0, dans Activité → Bouger) : 7 séances
+  progressives sur 14 jours, exercices doux à la maison (squats vers une
+  chaise, pompes au mur/table, planche sur les genoux, chaise au mur,
+  fentes assistées, marche basse), chacun avec un **GIF de démonstration
+  hors ligne** intégré à l'app, minuteurs et repos guidés.
+- **Compteur caméra de pompes** (v3.1.0, optionnel) : compte les pompes
+  par la caméra, **analyse sur l'appareil uniquement — aucune image
+  n'est enregistrée, stockée ni envoyée**. Compteur manuel toujours
+  disponible en secours. Nouvelle permission **Caméra**, demandée
+  uniquement au lancement de ce mode.
+- **Android 16 / API 36** (v3.2.0) : `compileSdk`/`targetSdk` 36 et
+  affichage bord à bord corrigé (en-tête et navigation non coupés,
+  clavier pris en compte).
+- Mise à jour par-dessus la v3.0.0 : même certificat de signature, tes
+  données sont conservées (ne désinstalle pas, n'efface pas les données).
+
+| Défi doux : séance | Compteur caméra de pompes |
+|---|---|
+| ![Séance du défi doux 14 jours, données fictives](screenshots/defi-doux-seance-390dp.png) | ![Compteur caméra de pompes, données fictives](screenshots/compteur-camera-390dp.png) |
+
 *Captures : reproductions fidèles de l'interface avec des données
 fictives (route 90 → 70 kg), pas des captures d'appareil.*
 
@@ -45,19 +67,22 @@ fictives (route 90 → 70 kg), pas des captures d'appareil.*
 - **Sauvegardes** : export/import JSON, sauvegardes locales, sauvegarde
   manuelle vers Drive via le sélecteur Android. Les anciennes sauvegardes
   restent importables.
+- **Défi doux 14 jours** : séances progressives avec GIF hors ligne et
+  compteur caméra de pompes optionnel (analyse locale, aucune image
+  enregistrée ni envoyée, compteur manuel en secours).
 - **Verrouillage type banque** : code/mot de passe d'abord, empreinte
   uniquement au toucher. Les captures d'écran restent toujours autorisées.
 
 ## Installation
 
-APK prêt à installer : [`apk/Sante-v3.0.0.apk`](apk/Sante-v3.0.0.apk)
+APK prêt à installer : [`apk/Sante-v3.2.0.apk`](apk/Sante-v3.2.0.apk)
 (Android 8.0 minimum). Guide pas à pas :
 [GUIDE-INSTALLATION.md](GUIDE-INSTALLATION.md).
 
 SHA-256 de l'APK :
 
 ```
-1cee461d2584591b315a12cabfa10d1c760bb74502dccdfe41a45201f7a4c6cc
+827c1b401afe5dbbd1748bc683a98d5a7323288310e731c2cc1f9037d3b88907
 ```
 
 Santé n'est pas sur le Play Store : l'installation se fait manuellement
@@ -72,6 +97,9 @@ version, sans désinstaller, en conservant les données.
   Coach IA avec ta clé, Drive si tu le choisis.
 - La clé API du Coach IA reste dans l'application, chiffrée localement,
   et est exclue des sauvegardes exportées.
+- La caméra ne sert qu'au compteur de pompes, si tu le lances :
+  l'analyse se fait sur l'appareil, aucune image n'est enregistrée,
+  stockée ou envoyée.
 
 ## Limites honnêtes
 

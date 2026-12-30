@@ -5,7 +5,7 @@ Santé n'est pas sur le Play Store. L'APK se télécharge depuis ce dépôt
 
 ## Étapes
 
-1. Télécharge `apk/Sante-v3.0.0.apk` sur ton téléphone Android
+1. Télécharge `apk/Sante-v3.2.0.apk` sur ton téléphone Android
    (Android 8.0 / API 26 minimum).
 2. Ouvre le fichier téléchargé. Android demandera peut-être
    d'autoriser l'installation depuis ton navigateur ou ton gestionnaire
@@ -29,11 +29,23 @@ sauvegardes intégrées : export JSON, sauvegarde locale, Drive).
 
 ## Vérifier le fichier
 
-SHA-256 de `Sante-v3.0.0.apk` :
+SHA-256 de `Sante-v3.2.0.apk` :
 
 ```
-1cee461d2584591b315a12cabfa10d1c760bb74502dccdfe41a45201f7a4c6cc
+827c1b401afe5dbbd1748bc683a98d5a7323288310e731c2cc1f9037d3b88907
 ```
+
+## Nouveautés v3.2.0
+
+- **Défi doux 14 jours** (Activité → Bouger) : 7 séances progressives
+  sur 14 jours avec GIF de démonstration hors ligne.
+- **Compteur caméra de pompes** (optionnel) : la permission Caméra est
+  demandée uniquement si tu lances ce mode. L'analyse se fait sur ton
+  téléphone : **aucune image n'est enregistrée, stockée ni envoyée**.
+  Tu peux refuser la caméra et utiliser le compteur manuel.
+- Android 16 (API 36) : affichage bord à bord corrigé.
+- Mise à jour depuis la v3.0.0 : installe par-dessus, sans désinstaller
+  ni effacer les données (même certificat de signature).
 
 ## Limites honnêtes
 

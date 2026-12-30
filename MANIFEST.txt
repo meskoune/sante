@@ -1,17 +1,25 @@
-Santé / صحة v3.0.0 — fichiers à publier (57)
+Santé / صحة v3.2.0 — fichiers à publier (69)
 
 .gitignore
 GUIDE-INSTALLATION.md
 LICENSE
 MANIFEST.txt
 README.md
-Sante-v3.0.0-code-source.zip
-apk/Sante-v3.0.0.apk
+Sante-v3.2.0-code-source.zip
+apk/Sante-v3.2.0.apk
 app/build.gradle.kts
 app/src/main/AndroidManifest.xml
+app/src/main/assets/defi310/chaise_mur.gif
+app/src/main/assets/defi310/fentes_assistees.gif
+app/src/main/assets/defi310/marche_basse.gif
+app/src/main/assets/defi310/planche_genoux.gif
+app/src/main/assets/defi310/pompes_mur.gif
+app/src/main/assets/defi310/pompes_table.gif
+app/src/main/assets/defi310/squats_chaise.gif
 app/src/main/java/com/amine/sante/AiCoach.kt
 app/src/main/java/com/amine/sante/AppLock.kt
 app/src/main/java/com/amine/sante/AppTheme.kt
+app/src/main/java/com/amine/sante/Defi310Logic.kt
 app/src/main/java/com/amine/sante/DriveSync.kt
 app/src/main/java/com/amine/sante/Extras17.kt
 app/src/main/java/com/amine/sante/Extras23.kt
@@ -22,6 +30,7 @@ app/src/main/java/com/amine/sante/Extras296.kt
 app/src/main/java/com/amine/sante/Extras297.kt
 app/src/main/java/com/amine/sante/Extras298.kt
 app/src/main/java/com/amine/sante/Extras299.kt
+app/src/main/java/com/amine/sante/Extras310.kt
 app/src/main/java/com/amine/sante/HealthSteps.kt
 app/src/main/java/com/amine/sante/I18n.kt
 app/src/main/java/com/amine/sante/Icons.kt
@@ -52,8 +61,11 @@ manual-build.py
 screenshots/accueil-essentiel-bleu-390dp.png
 screenshots/accueil-essentiel-nuit-360dp.png
 screenshots/accueil-essentiel-nuit-390dp.png
+screenshots/compteur-camera-390dp.png
 screenshots/configuration-profil-nuit-390dp.png
+screenshots/defi-doux-seance-390dp.png
 settings.gradle.kts
+tests/Defi310Test.kt
 tests/EssentielTest.kt
 tests/LogicTest.kt
 tests/ProfileTest.kt

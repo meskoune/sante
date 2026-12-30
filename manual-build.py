@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Build manuel Santé 3.0.0 (Kotlin natif + AndroidX Health Connect).
+"""Build manuel Santé 3.2.0 (Kotlin natif + AndroidX Health Connect).
 
 Sans Gradle : aapt2 + compilateur Kotlin + d8 + zipalign (+ apksigner si
 une clé est fournie). Aucun chemin personnel et aucun secret dans ce
 script : tout se configure par variables d'environnement.
 
 Variables requises :
-  ANDROID_HOME          SDK Android (build-tools 35.0.0, platform android-35)
+  ANDROID_HOME          SDK Android (build-tools 36.0.0, platform android-36)
   JAVA_HOME             JDK 17
   KOTLIN_COMPILER_JAR   kotlin-compiler-embeddable-2.0.20.jar
   KOTLIN_STDLIB_JAR     kotlin-stdlib-2.0.20.jar
@@ -50,12 +50,12 @@ for path in [KOTLIN_COMPILER, KOTLIN_STDLIB, TROVE, ANNOTATIONS, COROUTINES]:
     if not os.path.isfile(path):
         sys.exit(f'Fichier introuvable : {path}')
 
-BT = os.path.join(ANDROID_HOME, 'build-tools', '35.0.0')
+BT = os.path.join(ANDROID_HOME, 'build-tools', '36.0.0')
 JAVA = os.path.join(JAVA_HOME, 'bin', 'java')
 JAVAC = os.path.join(JAVA_HOME, 'bin', 'javac')
-ANDROID_JAR = os.path.join(ANDROID_HOME, 'platforms', 'android-35', 'android.jar')
+ANDROID_JAR = os.path.join(ANDROID_HOME, 'platforms', 'android-36', 'android.jar')
 OUT_DIR = os.path.join(ROOT, 'build')
-OUT = os.path.join(OUT_DIR, 'Sante-v3.0.0.apk')
+OUT = os.path.join(OUT_DIR, 'Sante-v3.2.0.apk')
 W = os.path.join(OUT_DIR, 'work')
 shutil.rmtree(W, ignore_errors=True)
 os.makedirs(os.path.join(W, 'flat')); os.makedirs(os.path.join(W, 'gen'))
@@ -109,8 +109,8 @@ run([os.path.join(BT, 'aapt2'), 'link',
      '-o', os.path.join(W, 'unsigned.apk'),
      '-I', ANDROID_JAR,
      '--manifest', os.path.join(W, 'AndroidManifest.xml'),
-     '--min-sdk-version', '26', '--target-sdk-version', '35',
-     '--version-code', '30', '--version-name', '3.0.0',
+     '--min-sdk-version', '26', '--target-sdk-version', '36',
+     '--version-code', '32', '--version-name', '3.2.0',
      '--java', os.path.join(W, 'gen'),
      '--extra-packages',
      'androidx.core:androidx.lifecycle.runtime:androidx.lifecycle.viewmodel'
@@ -197,6 +197,13 @@ with zipfile.ZipFile(os.path.join(W, 'unsigned.apk')) as zin, \
         zout.write(d, f'classes{i}.dex')
     for name, data in sorted(runtime_entries.items()):
         zout.writestr(name, data)
+    # Assets (GIF du défi doux 14 jours, v3.1.0)
+    assets_dir = os.path.join(ROOT, 'app/src/main/assets')
+    for dirpath, _dirs, files in os.walk(assets_dir):
+        for fn in sorted(files):
+            full = os.path.join(dirpath, fn)
+            arc = 'assets/' + os.path.relpath(full, assets_dir)
+            zout.write(full, arc)
 
 run([os.path.join(BT, 'zipalign'), '-f', '-p', '4',
      os.path.join(W, 'assembled.apk'), os.path.join(W, 'aligned.apk')])

@@ -9,4 +9,6 @@ app/build/
 .gradle/
 *.log
 *.apk
-!apk/Sante-v3.0.0.apk
+!apk/Sante-v3.2.0.apk
+*.aab
+*.idsig
