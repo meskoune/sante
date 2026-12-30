@@ -68,8 +68,8 @@ object EssentielLogic {
             ) -> "manger"
             has(
                 "sport", "marches gps", "test de marche", "étirements",
-                "ma semaine", "رياضة", "مشيات", "اختبار المشي",
-                "إطالة", "أسبوعي"
+                "ma semaine", "défi doux", "رياضة", "مشيات", "اختبار المشي",
+                "إطالة", "أسبوعي", "تحدي لطيف"
             ) -> "bouger"
             else -> "bienetre"
         }
@@ -161,8 +161,8 @@ class Extras299(private val act: MainActivity) {
             "اليوميات، السعرات، الأطعمة، التسوق"
         )
         "bouger" -> t(
-            "Sport, marches GPS, étirements",
-            "الرياضة، مشيات GPS، الإطالة"
+            "Défi doux, sport, marches GPS, étirements",
+            "التحدي اللطيف، الرياضة، مشيات GPS، الإطالة"
         )
         "jeuner" -> t(
             "Jeûne progressif, défi 32 jours",

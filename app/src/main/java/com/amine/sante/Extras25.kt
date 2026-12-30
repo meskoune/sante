@@ -1436,6 +1436,52 @@ class Extras25(private val act: MainActivity) {
                .append(mood?.second?.toString()?: "")
                .append('\n')
         }
+        // v3.1.0 : section Défi doux 14 jours dans le même export.
+        try {
+            val defi = Data310.load(act)
+            val days = Data310.days(defi)
+            if (days.length() > 0 || Data310.history(defi).length() > 0) {
+                sb.append("\nDéfi doux 14 jours\n")
+                sb.append(
+                    "Jour;Date;Statut;Effort (/10);Douleur;" +
+                        "Squats;Pompes;Fentes par côté;Planche (s);" +
+                        "Chaise mur (s);Marche (min);Note\n"
+                )
+                for (d in 1..14) {
+                    val rec = days.optJSONObject(d.toString())
+                        ?: continue
+                    val actual = rec.optJSONArray("actual")
+                    fun actAt(i: Int): String =
+                        actual?.optInt(i)?.toString() ?: ""
+                    val cleanNote = rec.optString("note")
+                        .replace(';', ',').replace('\n', ' ')
+                    sb.append(d).append(';')
+                        .append(rec.optString("date")).append(';')
+                        .append(rec.optString("status")).append(';')
+                        .append(
+                            if (rec.has("effort"))
+                                rec.optInt("effort").toString() else ""
+                        ).append(';')
+                        .append(
+                            if (rec.optBoolean("pain")) "oui" else ""
+                        ).append(';')
+                        .append(actAt(0)).append(';')
+                        .append(actAt(1)).append(';')
+                        .append(actAt(2)).append(';')
+                        .append(actAt(3)).append(';')
+                        .append(actAt(4)).append(';')
+                        .append(
+                            if (rec.has("walkMinutes"))
+                                rec.optInt("walkMinutes").toString()
+                            else ""
+                        ).append(';')
+                        .append(cleanNote).append('\n')
+                }
+            }
+        } catch (e: Exception) {
+            // Export principal déjà construit : la section défi
+            // ne doit jamais faire échouer l'export entier.
+        }
         return sb.toString()
     }
 

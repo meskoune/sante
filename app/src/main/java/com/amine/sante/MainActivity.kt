@@ -24,6 +24,7 @@ import java.io.FileOutputStream
 import android.graphics.drawable.GradientDrawable
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowInsets
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.EditText
@@ -170,6 +171,8 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     val extras298 = Extras298(this)
     // v2.9.9 : interface Essentiel + 4 thèmes.
     val extras299 = Extras299(this)
+    // v3.1.0 : défi doux 14 jours (GIF + compteur caméra).
+    val extras310 = Extras310(this)
 
     fun launchProgressPhoto() = progressPhotoLauncher.launch("image/*")
     fun launchCsvExport() =
@@ -747,7 +750,12 @@ class MainActivity : ComponentActivity(), SensorEventListener {
                 View.GONE else View.VISIBLE
         if (tab == "home") applyInterfaceVisibility()
         refreshProfileSetup()
-        if (tab == "activity") extras299.applyActivity()
+        if (tab == "activity") {
+            extras299.applyActivity()
+            extras310.onAppResume()
+        } else {
+            extras310.closeCamera()
+        }
         findViewById<android.widget.ScrollView>(R.id.rootScroll).scrollTo(0, 0)
     }
 
@@ -2316,6 +2324,20 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        // v3.2.0 (API 36) : edge-to-edge forcé, aucun opt-out.
+        // Insets barres système + clavier appliqués à la racine pour
+        // que ni l'en-tête ni la navigation basse ne soient coupés.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val root = findViewById<View>(R.id.rootLayout)
+            root.setOnApplyWindowInsetsListener { v, insets ->
+                val bars = insets.getInsets(WindowInsets.Type.systemBars())
+                val ime = insets.getInsets(WindowInsets.Type.ime())
+                v.setPadding(bars.left, bars.top, bars.right,
+                    maxOf(bars.bottom, ime.bottom))
+                insets
+            }
+            root.requestApplyInsets()
+        }
         window.decorView.layoutDirection =
             if (I18n.isArabic(this)) View.LAYOUT_DIRECTION_RTL
             else View.LAYOUT_DIRECTION_LTR
@@ -2328,6 +2350,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         extras297.build()
         extras298.build()
         extras299.build()
+        extras310.build()
         applyLanguage()
         applyTheme()
         setupNavigation()
@@ -2349,6 +2372,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
     override fun onResume() {
         super.onResume()
+        extras310.onAppResume()
         // v2.5 : verrou actif et session non déverrouillée, ou retour
         // après plus d'1 minute en arrière-plan : on reverrouille.
         if (Prefs.biometricLockEnabled(this) &&!lockPromptInFlight) {
@@ -2398,6 +2422,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
 
     override fun onPause() {
         super.onPause()
+        extras310.onAppPause()
         sensorManager?.unregisterListener(this)
         handler.removeCallbacks(minuteTicker)
     }
@@ -4465,6 +4490,7 @@ class MainActivity : ComponentActivity(), SensorEventListener {
         extras297.refresh()
         extras298.refresh()
         extras299.refresh()
+        extras310.refresh()
         renderInterfaceHome()
     }
 
@@ -5400,6 +5426,13 @@ class MainActivity : ComponentActivity(), SensorEventListener {
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == 3001) startStepSensor()
+        if (requestCode == 3101) {
+            extras310.onCameraPermission(
+                grantResults.firstOrNull() ==
+                    android.content.pm.PackageManager.PERMISSION_GRANTED
+            )
+            return
+        }
         refreshAll()
     }
 
