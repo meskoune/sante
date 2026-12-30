@@ -21,6 +21,9 @@
     <!-- v2.3 : localisation demandée seulement au démarrage d'une marche GPS -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- v3.1.0 : compteur caméra de pompes, demandée uniquement
+         au lancement de ce mode ; aucune image enregistrée -->
+    <uses-permission android:name="android.permission.CAMERA" />
 
     <queries>
         <package android:name="com.google.android.apps.healthdata" />
@@ -31,6 +34,9 @@
 
     <uses-feature
         android:name="android.hardware.sensor.stepcounter"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera"
         android:required="false" />
 
     <application
