@@ -5,15 +5,15 @@ plugins {
 
 android {
     namespace = "com.amine.sante"
-    compileSdk = 35
-    buildToolsVersion = "35.0.0"
+    compileSdk = 36
+    buildToolsVersion = "36.0.0"
 
     defaultConfig {
         applicationId = "com.amine.sante"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 30
-        versionName = "3.0.0"
+        targetSdk = 36
+        versionCode = 32
+        versionName = "3.2.0"
     }
 
     buildTypes {
